@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Decision Regret Simulator</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">Decision support</p>
+        <h1>Decision Regret Simulator</h1>
+        <p class="intro">
+          Capture your choice, project how you'll feel, and see a simple regret score.
+          Your past decisions stay saved locally so you can compare later.
+        </p>
+      </div>
+      <div class="result-panel" id="resultPanel" aria-live="polite">
+        <p class="result-label">Recent result</p>
+        <div class="result-card" id="resultCard">
+          <p class="result-score" id="resultScore">No score yet</p>
+          <p class="result-message" id="resultMessage">Fill out the form to see regret level.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="form-section">
+      <form id="regretForm" class="decision-form">
+        <label class="field-group">
+          <span>What decision are you making?</span>
+          <textarea id="decisionInput" placeholder="e.g. Accept a new job, move cities, buy a new car" rows="4" required></textarea>
+        </label>
+
+        <div class="questions-grid">
+          <label class="field-group">
+            <span>How will you feel in 1 hour?</span>
+            <select id="hourFeeling" required>
+              <option value="">Select</option>
+              <option value="0">Very good — confident and calm</option>
+              <option value="10">Good — mostly okay</option>
+              <option value="20">Uncertain — a bit uneasy</option>
+              <option value="30">Regretful — I expect to question it</option>
+            </select>
+          </label>
+
+          <label class="field-group">
+            <span>How will you feel in 1 week?</span>
+            <select id="weekFeeling" required>
+              <option value="">Select</option>
+              <option value="0">Very good — still happy</option>
+              <option value="15">Okay — I can live with it</option>
+              <option value="30">Concerned — I expect friction</option>
+              <option value="45">Regretful — I think I'll wish I chose differently</option>
+            </select>
+          </label>
+
+          <label class="field-group full-width">
+            <span>Worst-case outcome?</span>
+            <select id="worstOutcome" required>
+              <option value="">Select</option>
+              <option value="0">Manageable — small inconvenience</option>
+              <option value="20">Annoying — a tricky setback</option>
+              <option value="35">Harmful — a meaningful loss or stress</option>
+              <option value="50">Serious — major regret or damage</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="primary-btn">Calculate regret</button>
+          <button type="button" class="secondary-btn" id="clearHistory">Clear history</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="history-section">
+      <div class="history-header">
+        <h2>Past decisions</h2>
+        <p>Stored in your browser. Refresh to keep your history.</p>
+      </div>
+      <div id="historyList" class="history-list">
+        <p class="empty-state">No decisions yet. Submit one to start tracking.</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
